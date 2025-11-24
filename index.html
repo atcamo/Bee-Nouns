@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BeeNouns</title>
+    <!-- Import Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              nounYellow: '#FFFF00', // Classic Nouns Yellow
+              nounRed: '#E63433',   // Nouns warm red/orange
+              nounBlue: '#2D81FF',
+              nounOffWhite: '#F2F2F2',
+            },
+            fontFamily: {
+              'press-start': ['"Press Start 2P"', 'cursive', 'monospace'], 
+              'sans': ['Verdana', 'sans-serif'],
+            },
+            boxShadow: {
+              'hard': '8px 8px 0px 0px rgba(0,0,0,1)',
+              'hard-sm': '4px 4px 0px 0px rgba(0,0,0,1)',
+              'hard-xl': '12px 12px 0px 0px rgba(0,0,0,1)',
+            },
+            animation: {
+              'float': 'float 3s ease-in-out infinite',
+              'flap-fast': 'flap 0.15s infinite alternate',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              flap: {
+                '0%': { transform: 'rotate(-10deg) scaleY(1)' },
+                '100%': { transform: 'rotate(10deg) scaleY(0.9)' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      /* Custom Scrollbar for that chunky feel */
+      ::-webkit-scrollbar {
+        width: 16px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #FFFFFF;
+        border-left: 2px solid black;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #000000;
+        border: 2px solid white;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #E63433;
+      }
+      
+      .pixel-font {
+        font-family: 'Press Start 2P', cursive, monospace; 
+        font-weight: 400; /* Press Start 2P usually works best at 400 */
+        letter-spacing: -0.05em;
+      }
+
+      /* Custom classes for specific SVG animations not easily done with Tailwind config alone */
+      .animate-wing-left {
+        transform-origin: 12px 14px;
+        animation: flapLeft 0.1s infinite alternate ease-in-out;
+      }
+      .animate-wing-right {
+        transform-origin: 20px 14px;
+        animation: flapRight 0.1s infinite alternate ease-in-out;
+      }
+
+      @keyframes flapLeft {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(-25deg); }
+      }
+      @keyframes flapRight {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(25deg); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-nounYellow text-black overflow-x-hidden">
+    <div id="root"></div>
+  </body>
+</html>
